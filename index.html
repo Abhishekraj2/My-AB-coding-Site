@@ -1,0 +1,1302 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CodeNova - Learn Coding Online</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #080b16;
+    --card: #111626;
+    --primary: #5b8cff;
+    --secondary: #a855f7;
+    --text: #f5f7ff;
+    --muted: #929bb4;
+    --border: rgba(255,255,255,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input {
+    font: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,11,22,0.9);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    gap: 25px;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #b8c0d7;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 9px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid var(--border);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4f83ff, #8755f7);
+    color: white;
+    box-shadow: 0 5px 25px rgba(91,140,255,0.2);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+.menu-btn {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    padding: 100px 0 85px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: #4f46e5;
+    filter: blur(180px);
+    opacity: 0.18;
+    top: -100px;
+    left: -150px;
+    pointer-events: none;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+}
+
+.tag {
+    display: inline-block;
+    padding: 9px 15px;
+    border-radius: 30px;
+    background: rgba(91,140,255,0.12);
+    border: 1px solid rgba(91,140,255,0.3);
+    color: #91b2ff;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(42px, 5.5vw, 70px);
+    line-height: 1.1;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #69a0ff, #bd83ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 16px;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 45px;
+}
+
+.stat h3 {
+    font-size: 26px;
+    margin-bottom: 5px;
+}
+
+.stat p {
+    font-size: 12px;
+    margin: 0;
+}
+
+/* CODE WINDOW */
+
+.code-window {
+    background: #101626;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(0,0,0,0.4);
+    transform: rotate(1deg);
+}
+
+.window-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.red { background: #ff5f57; }
+.yellow { background: #febc2e; }
+.green { background: #28c840; }
+
+.window-title {
+    margin-left: auto;
+    color: #75809c;
+    font-size: 12px;
+}
+
+.code-content {
+    padding: 30px 25px;
+    font-family: monospace;
+    font-size: 14px;
+    line-height: 2;
+    overflow-x: auto;
+}
+
+.code-purple { color: #c792ea; }
+.code-blue { color: #82aaff; }
+.code-green { color: #c3e88d; }
+.code-yellow { color: #ffcb6b; }
+.code-white { color: #e8edf8; }
+
+/* SECTIONS */
+
+section {
+    padding: 75px 0;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 4vw, 43px);
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+/* SEARCH */
+
+.search-box {
+    max-width: 650px;
+    margin: 0 auto 35px;
+    display: flex;
+    background: #111626;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 12px 15px;
+}
+
+.search-box input::placeholder {
+    color: #75809c;
+}
+
+.search-box button {
+    border: none;
+    border-radius: 8px;
+    padding: 12px 22px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+}
+
+/* FILTERS */
+
+.filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    background: #111626;
+    border: 1px solid var(--border);
+    color: #aab3ca;
+    padding: 10px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: #4f83ff;
+    color: white;
+    border-color: #4f83ff;
+}
+
+/* TECHNOLOGY CARDS */
+
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.tech-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.tech-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(91,140,255,0.5);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+}
+
+.tech-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    background: rgba(91,140,255,0.15);
+    color: #7fa5ff;
+}
+
+.tech-card h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.tech-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 44px;
+}
+
+.tech-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: #8e9ab5;
+}
+
+.tech-bottom a {
+    color: #8bb0ff;
+    font-weight: 600;
+}
+
+/* LEARNING PATH */
+
+.path-section {
+    background: linear-gradient(180deg, transparent, rgba(91,140,255,0.05), transparent);
+}
+
+.path-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.path-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.path-number {
+    color: #7fa5ff;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.path-card h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.path-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.path-card a {
+    color: #91b2ff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* POPULAR TUTORIALS */
+
+.tutorial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.tutorial-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.tutorial-card:hover {
+    transform: translateY(-5px);
+}
+
+.tutorial-image {
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 55px;
+    background: linear-gradient(135deg, #1c2850, #281944);
+}
+
+.tutorial-info {
+    padding: 22px;
+}
+
+.tutorial-info small {
+    color: #8bb0ff;
+    font-size: 12px;
+}
+
+.tutorial-info h3 {
+    font-size: 18px;
+    margin: 12px 0;
+}
+
+.tutorial-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.tutorial-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    color: #8995af;
+    font-size: 12px;
+}
+
+/* CTA */
+
+.cta {
+    background: linear-gradient(135deg, #18254a, #25173f);
+    border: 1px solid rgba(130,150,255,0.2);
+    border-radius: 25px;
+    padding: 65px 30px;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: clamp(30px, 4vw, 45px);
+    margin-bottom: 20px;
+}
+
+.cta p {
+    color: #aab3ca;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 50px 0 25px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-brand p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 15px;
+    max-width: 300px;
+}
+
+.footer-column h4 {
+    margin-bottom: 20px;
+}
+
+.footer-column a {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.copyright {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    text-align: center;
+    color: #727d97;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero {
+        padding-top: 70px;
+    }
+
+    .tech-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .path-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 700px) {
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #101626;
+        padding: 25px;
+        flex-direction: column;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-buttons .btn-outline {
+        display: none;
+    }
+
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tutorial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .hero-stats {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 430px) {
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-stats {
+        flex-wrap: wrap;
+    }
+
+    .search-box button {
+        padding: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+
+        <a href="#" class="logo">Code<span>Nova</span></a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#">Home</a>
+            <a href="#tutorials">Tutorials</a>
+            <a href="#paths">Learning Paths</a>
+            <a href="#popular">Popular</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <button class="btn btn-outline" onclick="showMessage('Login page coming soon!')">
+                Login
+            </button>
+
+            <button class="btn btn-primary" onclick="showMessage('Signup page coming soon!')">
+                Get Started
+            </button>
+
+            <button class="menu-btn" id="menuBtn">☰</button>
+        </div>
+
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+<div class="container hero-content">
+
+    <div>
+        <span class="tag">🚀 Your coding journey starts here</span>
+
+        <h1>
+            Learn to Code.<br>
+            Build Your <span class="gradient-text">Future.</span>
+        </h1>
+
+        <p>
+            Master programming, web development, AI and modern technologies
+            with easy-to-follow tutorials. From beginner to professional,
+            start building your future today.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#tutorials" class="btn btn-primary">
+                Explore Tutorials →
+            </a>
+
+            <a href="#paths" class="btn btn-outline">
+                Start Learning
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="stat">
+                <h3>20+</h3>
+                <p>Technologies</p>
+            </div>
+
+            <div class="stat">
+                <h3>100+</h3>
+                <p>Tutorial Topics</p>
+            </div>
+
+            <div class="stat">
+                <h3>Free</h3>
+                <p>Learning Resources</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="code-window">
+
+        <div class="window-top">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="window-title">hello_world.py</span>
+        </div>
+
+        <div class="code-content">
+            <span class="code-purple">class</span>
+            <span class="code-yellow">Developer</span>:<br>
+
+            &nbsp;&nbsp;<span class="code-purple">def</span>
+            <span class="code-blue">__init__</span>(self):<br>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;self.name =
+            <span class="code-green">"Future Coder"</span><br>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;self.skills = [
+            <span class="code-green">"HTML"</span>,
+            <span class="code-green">"CSS"</span>,
+            <span class="code-green">"JavaScript"</span>]<br><br>
+
+            &nbsp;&nbsp;<span class="code-purple">def</span>
+            <span class="code-blue">learn</span>(self):<br>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-purple">while</span>
+            <span class="code-yellow">True</span>:<br>
+
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.code()<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.build()<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;self.grow()<br><br>
+
+            <span class="code-green"># Your future starts today!</span>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- TUTORIALS -->
+
+<section id="tutorials">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Explore <span class="gradient-text">Technologies</span></h2>
+        <p>Choose your favorite technology and start learning today.</p>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+               placeholder="Search HTML, Python, JavaScript...">
+
+        <button onclick="searchTutorials()">Search</button>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="web">Web Development</button>
+        <button class="filter-btn" data-category="programming">Programming</button>
+        <button class="filter-btn" data-category="database">Database</button>
+        <button class="filter-btn" data-category="ai">AI & Data Science</button>
+    </div>
+
+    <div class="tech-grid" id="techGrid">
+
+        <!-- WEB DEVELOPMENT -->
+
+        <div class="tech-card" data-category="web">
+            <div class="tech-icon">5</div>
+            <h3>HTML</h3>
+            <p>Learn website structure, elements, forms and semantic HTML.</p>
+            <div class="tech-bottom">
+                <span>Beginner</span>
+                <a href="#" onclick="openTutorial('HTML'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="web">
+            <div class="tech-icon">3</div>
+            <h3>CSS</h3>
+            <p>Master styling, layouts, animations and responsive websites.</p>
+            <div class="tech-bottom">
+                <span>Beginner</span>
+                <a href="#" onclick="openTutorial('CSS'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="web">
+            <div class="tech-icon">JS</div>
+            <h3>JavaScript</h3>
+            <p>Make websites interactive with modern JavaScript.</p>
+            <div class="tech-bottom">
+                <span>Beginner</span>
+                <a href="#" onclick="openTutorial('JavaScript'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="web">
+            <div class="tech-icon">⚛</div>
+            <h3>React</h3>
+            <p>Build modern user interfaces using reusable components.</p>
+            <div class="tech-bottom">
+                <span>Intermediate</span>
+                <a href="#" onclick="openTutorial('React'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="web">
+            <div class="tech-icon">N</div>
+            <h3>Node.js</h3>
+            <p>Create backend applications using JavaScript.</p>
+            <div class="tech-bottom">
+                <span>Intermediate</span>
+                <a href="#" onclick="openTutorial('Node.js'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <!-- PROGRAMMING -->
+
+        <div class="tech-card" data-category="programming">
+            <div class="tech-icon">Py</div>
+            <h3>Python</h3>
+            <p>Learn Python from basic syntax to advanced programming.</p>
+            <div class="tech-bottom">
+                <span>Beginner</span>
+                <a href="#" onclick="openTutorial('Python'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="programming">
+            <div class="tech-icon">C</div>
+            <h3>C Programming</h3>
+            <p>Understand variables, loops, functions and pointers.</p>
+            <div class="tech-bottom">
+                <span>Beginner</span>
+                <a href="#" onclick="openTutorial('C'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="programming">
+            <div class="tech-icon">C+</div>
+            <h3>C++</h3>
+            <p>Learn object-oriented programming and DSA concepts.</p>
+            <div class="tech-bottom">
+                <span>Intermediate</span>
+                <a href="#" onclick="openTutorial('C++'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="programming">
+            <div class="tech-icon">J</div>
+            <h3>Java</h3>
+            <p>Build strong programming skills with Java.</p>
+            <div class="tech-bottom">
+                <span>Beginner</span>
+                <a href="#" onclick="openTutorial('Java'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="programming">
+            <div class="tech-icon">CS</div>
+            <h3>C#</h3>
+            <p>Learn C# for applications, games and software development.</p>
+            <div class="tech-bottom">
+                <span>Intermediate</span>
+                <a href="#" onclick="openTutorial('C#'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="programming">
+            <div class="tech-icon">Go</div>
+            <h3>Go Language</h3>
+            <p>Explore efficient programming with Google's Go language.</p>
+            <div class="tech-bottom">
+                <span>Intermediate</span>
+                <a href="#" onclick="openTutorial('Go'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="programming">
+            <div class="tech-icon">Rs</div>
+            <h3>Rust</h3>
+            <p>Learn safe and powerful systems programming.</p>
+            <div class="tech-bottom">
+                <span>Advanced</span>
+                <a href="#" onclick="openTutorial('Rust'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <!-- DATABASE -->
+
+        <div class="tech-card" data-category="database">
+            <div class="tech-icon">DB</div>
+            <h3>SQL</h3>
+            <p>Learn database queries, tables and data management.</p>
+            <div class="tech-bottom">
+                <span>Beginner</span>
+                <a href="#" onclick="openTutorial('SQL'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="database">
+            <div class="tech-icon">M</div>
+            <h3>MongoDB</h3>
+            <p>Explore NoSQL databases and document-based storage.</p>
+            <div class="tech-bottom">
+                <span>Intermediate</span>
+                <a href="#" onclick="openTutorial('MongoDB'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="database">
+            <div class="tech-icon">S</div>
+            <h3>Supabase</h3>
+            <p>Build applications with authentication and databases.</p>
+            <div class="tech-bottom">
+                <span>Intermediate</span>
+                <a href="#" onclick="openTutorial('Supabase'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <!-- AI -->
+
+        <div class="tech-card" data-category="ai">
+            <div class="tech-icon">AI</div>
+            <h3>Artificial Intelligence</h3>
+            <p>Discover AI concepts, tools and intelligent applications.</p>
+            <div class="tech-bottom">
+                <span>Beginner</span>
+                <a href="#" onclick="openTutorial('Artificial Intelligence'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="ai">
+            <div class="tech-icon">ML</div>
+            <h3>Machine Learning</h3>
+            <p>Learn algorithms, data models and prediction systems.</p>
+            <div class="tech-bottom">
+                <span>Intermediate</span>
+                <a href="#" onclick="openTutorial('Machine Learning'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="ai">
+            <div class="tech-icon">DL</div>
+            <h3>Deep Learning</h3>
+            <p>Explore neural networks and deep learning models.</p>
+            <div class="tech-bottom">
+                <span>Advanced</span>
+                <a href="#" onclick="openTutorial('Deep Learning'); return false;">Learn →</a>
+            </div>
+        </div>
+
+        <div class="tech-card" data-category="ai">
+            <div class="tech-icon">🤖</div>
+            <h3>Generative AI</h3>
+            <p>Build AI-powered apps using modern generative AI tools.</p>
+            <div class="tech-bottom">
+                <span>Intermediate</span>
+                <a href="#" onclick="openTutorial('Generative AI'); return false;">Learn →</a>
+            </div>
+        </div>
+
+    </div>
+
+    <p id="noResults" style="display:none;text-align:center;color:#929bb4;margin-top:30px;">
+        No tutorials found. Try another search.
+    </p>
+
+</div>
+</section>
+
+<!-- LEARNING PATH -->
+
+<section class="path-section" id="paths">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Your <span class="gradient-text">Learning Path</span></h2>
+        <p>Follow a structured roadmap and become a skilled developer.</p>
+    </div>
+
+    <div class="path-grid">
+
+        <div class="path-card">
+            <div class="path-number">01 — BEGINNER</div>
+            <h3>Web Developer</h3>
+            <p>
+                HTML → CSS → JavaScript → Responsive Design →
+                Git & GitHub → Projects
+            </p>
+            <a href="#tutorials">Start Web Development →</a>
+        </div>
+
+        <div class="path-card">
+            <div class="path-number">02 — PROGRAMMING</div>
+            <h3>Software Developer</h3>
+            <p>
+                C / Python → Data Structures →
+                Algorithms → OOP → Projects
+            </p>
+            <a href="#tutorials">Start Programming →</a>
+        </div>
+
+        <div class="path-card">
+            <div class="path-number">03 — FUTURE TECH</div>
+            <h3>AI Developer</h3>
+            <p>
+                Python → Mathematics → Machine Learning →
+                Deep Learning → AI Projects
+            </p>
+            <a href="#tutorials">Start AI Learning →</a>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- POPULAR TUTORIALS -->
+
+<section id="popular">
+<div class="container">
+
+    <div class="section-heading">
+        <h2>Popular <span class="gradient-text">Tutorials</span></h2>
+        <p>Start with these popular coding topics.</p>
+    </div>
+
+    <div class="tutorial-grid">
+
+        <div class="tutorial-card">
+            <div class="tutorial-image">🌐</div>
+            <div class="tutorial-info">
+                <small>HTML & CSS</small>
+                <h3>Build Your First Website</h3>
+                <p>Create a beautiful responsive website from scratch.</p>
+                <div class="tutorial-footer">
+                    <span>Beginner</span>
+                    <span>Free Tutorial</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-image">🐍</div>
+            <div class="tutorial-info">
+                <small>PYTHON</small>
+                <h3>Python for Beginners</h3>
+                <p>Learn programming fundamentals with Python.</p>
+                <div class="tutorial-footer">
+                    <span>Beginner</span>
+                    <span>Free Tutorial</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-image">🤖</div>
+            <div class="tutorial-info">
+                <small>ARTIFICIAL INTELLIGENCE</small>
+                <h3>Create Your First AI App</h3>
+                <p>Understand AI and build your first intelligent application.</p>
+                <div class="tutorial-footer">
+                    <span>Intermediate</span>
+                    <span>Free Tutorial</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+
+<!-- CTA -->
+
+<section>
+<div class="container">
+
+    <div class="cta">
+        <h2>Ready to Start <span class="gradient-text">Coding?</span></h2>
+
+        <p>
+            Learn new technologies, build real projects and turn your
+            ideas into reality.
+        </p>
+
+        <a href="#tutorials" class="btn btn-primary">
+            Start Learning for Free →
+        </a>
+    </div>
+
+</div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+<div class="container">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <a href="#" class="logo">Code<span>Nova</span></a>
+            <p>
+                Your destination for learning programming,
+                web development, AI and modern technologies.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Learn</h4>
+            <a href="#tutorials">HTML & CSS</a>
+            <a href="#tutorials">JavaScript</a>
+            <a href="#tutorials">Python</a>
+            <a href="#tutorials">AI & ML</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Explore</h4>
+            <a href="#paths">Learning Paths</a>
+            <a href="#popular">Popular Tutorials</a>
+            <a href="#tutorials">Technologies</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>Community</h4>
+            <a href="#">YouTube</a>
+            <a href="#">Instagram</a>
+            <a href="#">GitHub</a>
+            <a href="#">Contact</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 CodeNova. All rights reserved. Built for future developers.
+    </div>
+
+</div>
+</footer>
+
+<script>
+
+// MOBILE MENU
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+    });
+});
+
+// SEARCH AND FILTER
+
+const searchInput = document.getElementById("searchInput");
+const techCards = document.querySelectorAll(".tech-card");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const noResults = document.getElementById("noResults");
+
+let selectedCategory = "all";
+
+function filterTutorials() {
+    const searchTerm = searchInput.value.toLowerCase().trim();
+    let visibleCount = 0;
+
+    techCards.forEach(card => {
+        const title = card.querySelector("h3").textContent.toLowerCase();
+        const description = card.querySelector("p").textContent.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchesSearch =
+            title.includes(searchTerm) ||
+            description.includes(searchTerm);
+
+        const matchesCategory =
+            selectedCategory === "all" ||
+            category === selectedCategory;
+
+        if (matchesSearch && matchesCategory) {
+            card.style.display = "block";
+            visibleCount++;
+        } else {
+            card.style.display = "none";
+        }
+    });
+
+    noResults.style.display = visibleCount === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterTutorials);
+
+function searchTutorials() {
+    filterTutorials();
+    document.getElementById("techGrid").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        selectedCategory = button.dataset.category;
+
+        filterTutorials();
+    });
+});
+
+// TUTORIAL LINKS
+
+function openTutorial(language) {
+    alert(
+        language + " tutorials will be added soon! " +
+        "You can connect this button to your tutorial page."
+    );
+}
+
+// LOGIN / SIGNUP
+
+function showMessage(message) {
+    alert(message);
+}
+
+</script>
+
+</body>
+</html>
